@@ -4,7 +4,7 @@ export const FULL_SCORE = 30;
 export const GRANDE_SUITE_SCORE = 40;
 export const YAMS_SCORE = 50;
 
-const isStrictelySameDice = (roll: number[], numberOfDice: number): boolean => {
+export const isStrictelySameDice = (roll: number[], numberOfDice: number): boolean => {
     const counts = new Map();
     for (const de of roll) {
         counts.set(de, (counts.get(de) || 0) + 1);
@@ -41,5 +41,3 @@ export const yams = (rolls: number[][]): number => {
 
     return scores.reduce((total, n) => total + n, 0);
 }
-
-console.log(yams([[1, 1, 1, 4, 5]]));
