@@ -19,13 +19,13 @@ export const isStrictelySameDice = (roll: number[], numberOfDice: number): boole
 }
 
 export const yams = (rolls: number[][]): number => {
-        const selectedFigure: { [key: string]: boolean } = {
-            "Brelan": false,
-            "Carre": false,
-            "Full": false,
-            "Grande Suite": false,
-            "Yams": false,
-        }
+    const selectedFigure: { [key: string]: boolean } = {
+        "Brelan": false,
+        "Carre": false,
+        "Full": false,
+        "Grande Suite": false,
+        "Yams": false,
+    }
 
     const scores = rolls.map(roll => {
         if (isStrictelySameDice(roll, 3) && isStrictelySameDice(roll, 2) && !selectedFigure["Full"]) {
