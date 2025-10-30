@@ -36,7 +36,7 @@ export const yams = (rolls: number[][]): number => {
             return GRANDE_SUITE_SCORE;
         }
 
-        return 0;
+        return roll.reduce((total, n) => total + n, 0);
     });
 
     return Math.max(...scores);
