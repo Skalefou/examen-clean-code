@@ -1,4 +1,4 @@
-import {BRELAN_SCORE, CARRE_SCORE, FULL_SCORE, yams} from "../src/index";
+import {BRELAN_SCORE, CARRE_SCORE, FULL_SCORE, GRANDE_SUITE_SCORE, yams} from "../src/index";
 
 
 describe("Implémentation Brelan", () => {
@@ -25,5 +25,14 @@ describe ("Implémentation Full", () => {
         expect(yams([[4, 4, 4, 5, 5]])).toBe(FULL_SCORE);
         expect(yams([[1, 1, 1, 1, 2]])).not.toBe(FULL_SCORE);
         expect(yams([[2, 2, 2, 2, 2]])).not.toBe(FULL_SCORE);
-    })
+    });
+});
+
+describe ("Implémentation Grande Suite", () => {
+    test("Doit retourner '40' quand une grande suite est lancée", () => {
+        expect(yams([[1, 2, 3, 4, 5]])).toBe(GRANDE_SUITE_SCORE);
+        expect(yams([[2, 3, 4, 5, 6]])).toBe(GRANDE_SUITE_SCORE);
+        expect(yams([[1, 3, 4, 5, 6]])).not.toBe(GRANDE_SUITE_SCORE);
+        expect(yams([[1, 2, 2, 4, 5]])).not.toBe(GRANDE_SUITE_SCORE);
+    });
 })

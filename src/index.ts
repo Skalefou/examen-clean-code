@@ -20,6 +20,9 @@ const isStrictelySameDice = (roll: number[], numberOfDice: number): boolean => {
 
 export const yams = (rolls: number[][]): number => {
     const scores = rolls.map(roll => {
+        if (isStrictelySameDice(roll, 3) && isStrictelySameDice(roll, 2)) {
+            return FULL_SCORE;
+        }
         if (isStrictelySameDice(roll, 3)) {
             return BRELAN_SCORE;
         }
