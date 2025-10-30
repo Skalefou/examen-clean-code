@@ -1,6 +1,9 @@
-export const yams = (des: number[][]): string => {
+export const yams = (lancees: number[][]): number => {
+    lancees.map((lancee => {
+
+    });
 
     return "Brelan";
 }
 
-console.log(yams([1, 2, 3, 4, 5]));
+console.log(yams([[1, 1, 1, 4, 5]]));
