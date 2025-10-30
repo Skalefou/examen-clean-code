@@ -1,0 +1,21 @@
+{
+  "name": "tp-2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.14.0",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "29.5.12",
+    "jest": "29.7.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  },
+  "private": true
+}
