@@ -19,20 +19,34 @@ export const isStrictelySameDice = (roll: number[], numberOfDice: number): boole
 }
 
 export const yams = (rolls: number[][]): number => {
+        const selectedFigure: { [key: string]: boolean } = {
+            "Brelan": false,
+            "Carre": false,
+            "Full": false,
+            "Grande Suite": false,
+            "Yams": false,
+        }
+
     const scores = rolls.map(roll => {
-        if (isStrictelySameDice(roll, 3) && isStrictelySameDice(roll, 2)) {
+        if (isStrictelySameDice(roll, 3) && isStrictelySameDice(roll, 2) && !selectedFigure["Full"]) {
+            selectedFigure["Full"] = true;
             return FULL_SCORE;
         }
-        if (isStrictelySameDice(roll, 3)) {
+        if (isStrictelySameDice(roll, 3) && !selectedFigure["Brelan"]) {
+            selectedFigure["Brelan"] = true;
             return BRELAN_SCORE;
         }
-        if (isStrictelySameDice(roll, 4)) {
+        if (isStrictelySameDice(roll, 4) && !selectedFigure["Carre"]) {
+            selectedFigure["Carre"] = true;
             return CARRE_SCORE;
         }
-        if (isStrictelySameDice(roll, 5)) {
+        if (isStrictelySameDice(roll, 5) && !selectedFigure["Yams"]) {
+            selectedFigure["Yams"] = true;
             return YAMS_SCORE;
         }
-        if (roll.sort().toString() === [1, 2, 3, 4, 5].toString() || roll.sort().toString() === [2, 3, 4, 5, 6].toString()) {
+        if ((roll.sort().toString() === [1, 2, 3, 4, 5].toString() || roll.sort().toString() === [2, 3, 4, 5, 6].toString())
+            && !selectedFigure["Grande Suite"]) {
+            selectedFigure["Grande Suite"] = true;
             return GRANDE_SUITE_SCORE;
         }
 

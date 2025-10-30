@@ -101,3 +101,9 @@ describe ("isStrictelySameDice vérifie si tous les dés sont identiques", () =>
          expect(isStrictelySameDice([3, 3, 3, 4, 3], 5)).toBe(false);
    });
 });
+
+describe ("Implémentation bonus test", () => {
+    test("Doit retourner le score total de plusieurs lancers avec figures déjà prises", () => {
+        expect(yams([[1,1,1,2,2], [1,1,1,2,2], [1,1,1,2,2]])).toBe(FULL_SCORE + BRELAN_SCORE + 7);
+    });
+});
