@@ -39,7 +39,7 @@ export const yams = (rolls: number[][]): number => {
         return roll.reduce((total, n) => total + n, 0);
     });
 
-    return Math.max(...scores);
+    return scores.reduce((total, n) => total + n, 0);
 }
 
 console.log(yams([[1, 1, 1, 4, 5]]));
