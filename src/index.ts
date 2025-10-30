@@ -23,6 +23,9 @@ export const yams = (rolls: number[][]): number => {
         if (isStrictelySameDice(roll, 3)) {
             return BRELAN_SCORE;
         }
+        if (isStrictelySameDice(roll, 4)) {
+            return CARRE_SCORE;
+        }
 
         return 0;
     });
