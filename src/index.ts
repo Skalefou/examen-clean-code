@@ -30,6 +30,10 @@ export const yams = (rolls: number[][]): number => {
             return CARRE_SCORE;
         }
 
+        if (roll.sort().toString() === [1, 2, 3, 4, 5].toString() || roll.sort().toString() === [2, 3, 4, 5, 6].toString()) {
+            return GRANDE_SUITE_SCORE;
+        }
+
         return 0;
     });
 
