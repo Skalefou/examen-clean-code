@@ -1,9 +1,33 @@
-export const yams = (lancees: number[][]): number => {
-    lancees.map((lancee => {
+export const BRELAN_SCORE = 28;
+export const CARRE_SCORE = 35;
+export const FULL_SCORE = 30;
+export const GRANDE_SUITE_SCORE = 40;
+export const YAMS_SCORE = 50;
 
+const isStrictelySameDice = (roll: number[], numberOfDice: number): boolean => {
+    const counts = new Map();
+    for (const de of roll) {
+        counts.set(de, (counts.get(de) || 0) + 1);
+    }
+
+    for (const count of counts.values()) {
+        if (count === numberOfDice) {
+            return true;
+        }
+    }
+    return false;
+}
+
+export const yams = (rolls: number[][]): number => {
+    const scores = rolls.map(roll => {
+        if (isStrictelySameDice(roll, 3)) {
+            return BRELAN_SCORE;
+        }
+
+        return 0;
     });
 
-    return "Brelan";
+    return Math.max(...scores);
 }
 
 console.log(yams([[1, 1, 1, 4, 5]]));

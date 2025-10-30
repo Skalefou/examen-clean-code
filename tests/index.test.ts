@@ -1,6 +1,5 @@
-import { yams } from "../src/index";
+import {BRELAN_SCORE, yams} from "../src/index";
 
-const BRELAN_SCORE = 28;
 
 describe("Jeu de yams", () => {
     test("doit retourner 'Brelan' quand seulement trois dés ont la même valeur", () => {
